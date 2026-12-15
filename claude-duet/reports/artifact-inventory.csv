@@ -1,0 +1,66 @@
+path,class,confidence,reason,size,last_commit,commits,named_by
+.claude/pm/CLAIMS.jsonl,supporting,medium,lives in a supporting folder,1208,2026-10-24,4,0
+.claude/pm/PENDING-TASK.md,supporting,medium,lives in a supporting folder,732,2026-10-12,3,0
+.claude/pm/PROGRESS.jsonl,supporting,medium,lives in a supporting folder,1252,2026-10-12,3,0
+.claude/settings.json,supporting,medium,lives in a supporting folder,3,2026-07-16,2,1
+.claude/settings.local.json,supporting,medium,lives in a supporting folder,162,2026-02-02,1,0
+.gitattributes,final,high,"entry point, manifest or root config",751,2026-07-13,1,0
+.gitignore,final,high,"entry point, manifest or root config",296,2026-10-24,2,1
+CALCULATIONS.md,final,medium,named by 3 other file(s),15741,2026-05-17,1,3
+CLAUDE.md,final,high,"entry point, manifest or root config",109,2026-09-06,2,1
+CONTEXT.md,final,medium,named by 5 other file(s),14279,2026-10-12,3,5
+NOTES.md,final,medium,named by 5 other file(s),7850,2026-10-12,3,5
+README.md,final,high,"entry point, manifest or root config",803,2026-10-12,2,2
+api.html,final,medium,named by 3 other file(s),533,2026-02-02,1,3
+index-split.html,final,medium,named by 4 other file(s),723,2026-05-17,1,4
+index.html,final,high,"entry point, manifest or root config",632,2026-02-02,1,1
+js/components/ComparisonView.js,final,medium,named by 3 other file(s),2512,2026-05-17,2,3
+js/components/DebugView.js,final,medium,named by 6 other file(s),10818,2026-09-07,3,6
+js/components/EducationalOverview.js,final,medium,named by 3 other file(s),4821,2026-02-02,1,3
+js/components/MainApp.js,final,medium,named by 3 other file(s),19460,2026-09-07,3,3
+js/components/MainAppSplit.js,final,medium,named by 2 other file(s),15246,2026-05-17,1,2
+js/components/OrbitalView.js,final,medium,named by 3 other file(s),8669,2026-05-17,2,3
+js/components/TimelineView.js,final,medium,named by 8 other file(s),22715,2026-09-07,3,8
+js/main-split.js,final,medium,named by 3 other file(s),10839,2026-09-07,2,3
+js/main.js,final,medium,named by 15 other file(s),8245,2026-02-02,1,15
+js/services/VedicCalendarService.js,final,medium,named by 6 other file(s),27694,2026-05-17,2,6
+js/utils/Profiler.js,final,medium,named by 5 other file(s),4938,2026-05-17,1,5
+tests/check_doc_links.py,supporting,medium,lives in a supporting folder,5848,2026-10-12,1,3
+tests/test_custom_name.py,supporting,medium,lives in a supporting folder,5586,2026-02-02,1,0
+tests/test_date_persistence.py,supporting,medium,lives in a supporting folder,6006,2026-02-02,1,0
+tests/test_debug_view_local_time.py,supporting,medium,lives in a supporting folder,1823,2026-09-07,1,1
+tests/test_docs_timeline.py,supporting,medium,lives in a supporting folder,1961,2026-10-12,1,1
+tests/test_playwright.py,supporting,medium,lives in a supporting folder,3566,2026-02-02,1,1
+tests/test_rt_update.py,supporting,medium,lives in a supporting folder,6421,2026-02-02,1,0
+tests/test_tabs.py,supporting,medium,lives in a supporting folder,5308,2026-02-02,1,0
+tests/test_time_controls.py,supporting,medium,lives in a supporting folder,5871,2026-02-02,1,0
+tests/test_timeline_max_iterations.py,supporting,medium,lives in a supporting folder,2625,2026-09-07,1,2
+tests/test_ui_interactions.py,supporting,medium,lives in a supporting folder,6873,2026-02-02,1,0
+tests/test_zoom_levels.py,supporting,medium,lives in a supporting folder,10007,2026-05-17,1,0
+tests/zoom_screenshots/day_01_zoom_21.png,supporting,medium,lives in a supporting folder,148376,2026-05-17,1,0
+tests/zoom_screenshots/day_06_zoom_21.png,supporting,medium,lives in a supporting folder,175339,2026-05-17,1,0
+tests/zoom_screenshots/day_11_zoom_21.png,supporting,medium,lives in a supporting folder,181457,2026-05-17,1,0
+tests/zoom_screenshots/day_16_zoom_21.png,supporting,medium,lives in a supporting folder,183354,2026-05-17,1,0
+tests/zoom_screenshots/day_21_zoom_21.png,supporting,medium,lives in a supporting folder,180636,2026-05-17,1,0
+tests/zoom_screenshots/day_26_zoom_21.png,supporting,medium,lives in a supporting folder,175068,2026-05-17,1,0
+tests/zoom_screenshots/month_01_zoom_21.png,supporting,medium,lives in a supporting folder,173069,2026-05-17,1,0
+tests/zoom_screenshots/month_02_zoom_21.png,supporting,medium,lives in a supporting folder,170625,2026-05-17,1,0
+tests/zoom_screenshots/month_03_zoom_21.png,supporting,medium,lives in a supporting folder,165683,2026-05-17,1,0
+tests/zoom_screenshots/month_04_zoom_21.png,supporting,medium,lives in a supporting folder,176736,2026-05-17,1,0
+tests/zoom_screenshots/month_05_zoom_21.png,supporting,medium,lives in a supporting folder,164564,2026-05-17,1,0
+tests/zoom_screenshots/month_06_zoom_21.png,supporting,medium,lives in a supporting folder,170264,2026-05-17,1,0
+tests/zoom_screenshots/month_07_zoom_21.png,supporting,medium,lives in a supporting folder,173867,2026-05-17,1,0
+tests/zoom_screenshots/month_08_zoom_21.png,supporting,medium,lives in a supporting folder,161823,2026-05-17,1,0
+tests/zoom_screenshots/month_09_zoom_21.png,supporting,medium,lives in a supporting folder,172864,2026-05-17,1,0
+tests/zoom_screenshots/month_10_zoom_21.png,supporting,medium,lives in a supporting folder,167853,2026-05-17,1,0
+tests/zoom_screenshots/year_01_zoom_21.png,supporting,medium,lives in a supporting folder,155284,2026-05-17,1,0
+tests/zoom_screenshots/year_02_zoom_21.png,supporting,medium,lives in a supporting folder,164840,2026-05-17,1,0
+tests/zoom_screenshots/year_03_zoom_21.png,supporting,medium,lives in a supporting folder,153647,2026-05-17,1,0
+tests/zoom_screenshots/year_04_zoom_21.png,supporting,medium,lives in a supporting folder,157573,2026-05-17,1,0
+tests/zoom_screenshots/year_05_zoom_21.png,supporting,medium,lives in a supporting folder,159965,2026-05-17,1,0
+tests/zoom_screenshots/year_06_zoom_21.png,supporting,medium,lives in a supporting folder,152097,2026-05-17,1,0
+tests/zoom_screenshots/year_07_zoom_21.png,supporting,medium,lives in a supporting folder,164946,2026-05-17,1,0
+tests/zoom_screenshots/year_08_zoom_21.png,supporting,medium,lives in a supporting folder,155584,2026-05-17,1,0
+tests/zoom_screenshots/year_09_zoom_21.png,supporting,medium,lives in a supporting folder,161657,2026-05-17,1,0
+tests/zoom_screenshots/year_10_zoom_21.png,supporting,medium,lives in a supporting folder,158114,2026-05-17,1,0
+tests/zoom_screenshots/zoom_test_report.txt,supporting,medium,lives in a supporting folder,6524,2026-05-17,1,1
