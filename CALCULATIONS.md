@@ -184,7 +184,7 @@ while ((high - low) > 60000) {
 ### Precision
 - **Tithi number**: Accurate to the minute boundary
 - **Progress**: Accurate to ~0.1% within tithi
-- **Boundary timing**: ±30 seconds
+- **Boundary timing**: ±30 seconds (search only)
 
 ---
 
@@ -214,7 +214,7 @@ const nakshatraProgress = (moonSidereal % 13.333333) / 13.333333;
 
 ### Precision
 - **Nakshatra number**: Accurate within segment
-- **Boundary timing**: ±30 seconds (binary search to 1 minute)
+- **Boundary timing**: ±30 seconds (search only; binary search to 1 minute)
 - **Duration**: ~23-25 hours per nakshatra
 
 ---
@@ -322,11 +322,11 @@ const illumination = (1 - cos(elongation × π/180)) / 2;
 
 ### Tithi Band
 **Method**: Iterates through time range, finding each tithi boundary
-**Precision**: ±1 minute boundary accuracy
+**Precision**: ±1 minute boundary accuracy (search only)
 
 ### Nakshatra Band
 **Method**: Same iteration approach as tithi
-**Precision**: ±1 minute boundary accuracy
+**Precision**: ±1 minute boundary accuracy (search only)
 
 ---
 

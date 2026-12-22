@@ -45,10 +45,7 @@ Geometric visualization showing:
 - Moon position on orbit circle
 
 #### Timeline View
-Temporal comparison showing:
-- Solar day progress (midnight to midnight)
-- Current tithi progress (start to end)
-- Explanation of why tithis "float" across solar days
+Temporal comparison of solar, lunar, tithi and nakshatra bands, showing how their boundaries fall at different times.
 
 Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered on the calculation time. Its zoom and unit controls work only on `index-split.html` (their handlers are in `js/main-split.js`; `js/main.js` has none):
 - **Zoom**: visible range is a zoom value (stored in days) with a unit selector (Year, Month, Day, Hour, Min); `−`/`+` buttons and a numeric input; default 1 day; the visible start/end is shown in the header
@@ -262,7 +259,7 @@ navigator.geolocation.getCurrentPosition(position => {
 
 ### Manual Verification Process
 1. Run app at known date/time
-2. Click "Debug View"
+2. Click "Debug Data"
 3. Copy debug data to clipboard
 4. Compare with trusted source:
    - **DrikPanchang.com** (most reliable)
@@ -291,7 +288,7 @@ navigator.geolocation.getCurrentPosition(position => {
 
 ### Current Challenges
 1. **Masa calculation** - Differs from reference apps in some cases (see [CALCULATIONS.md](CALCULATIONS.md#known-issues))
-2. **Tithi progress** - May be off by 1-2% due to moon position accuracy
+2. **Tithi progress** - May differ slightly from reference sources
 3. **No leap months** - Doesn't handle Adhika Masa (intercalary month)
 
 ### Future Improvements
