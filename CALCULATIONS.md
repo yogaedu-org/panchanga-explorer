@@ -19,8 +19,8 @@ This document explains the astronomical calculations used in Panchanga Explorer,
 
 ## Overview
 
-Panchanga Explorer calculates Vedic calendar elements using:
-- **Primary source**: [astronomy-engine](https://github.com/cosinekitty/astronomy) library — an **analytical planetary theory** implementation
+Panchanga Explorer is designed to calculate Vedic calendar elements using:
+- **Intended primary source (not in use on `main` today, [#20](https://github.com/yogaedu-org/panchanga-explorer/issues/20))**: [astronomy-engine](https://github.com/cosinekitty/astronomy) library — an **analytical planetary theory** implementation
 - **Fallback**: Simplified orbital mechanics formulas when astronomy-engine is unavailable
 - **Ayanamsa**: Lahiri (Chitrapaksha) system
 
@@ -34,9 +34,9 @@ The app performs all astronomical calculations in the browser — no server-side
 
 ### Important: Analytical Theory vs. Numerical Ephemeris
 
-This app does **not** use a numerical ephemeris (pre-computed position tables like JPL DE440 or Swiss Ephemeris). Instead, it uses **analytical planetary theory** — mathematical models that compute positions from formulas at runtime.
+This app does **not** use a numerical ephemeris (pre-computed position tables like JPL DE440 or Swiss Ephemeris). Instead, it is designed to use **analytical planetary theory** — mathematical models that compute positions from formulas at runtime.
 
-| Approach | What We Use | What drik-panchanga Uses |
+| Approach | Intended design (astronomy-engine) | What drik-panchanga Uses |
 |----------|-------------|------------------------|
 | **Method** | Analytical theory (VSOP87/ELP2000) | Numerical ephemeris (Swiss Ephemeris) |
 | **How it works** | Mathematical series evaluated at query time | Pre-computed tables interpolated at query time |
@@ -46,7 +46,7 @@ This app does **not** use a numerical ephemeris (pre-computed position tables li
 
 With the library, the difference would be small: 1 arcminute of Moon position is about 2 minutes of tithi or nakshatra timing. The pages use the fallback today, so tithi times can be about 55 minutes off ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)). The other accuracy concerns are our ayanamsa model and binary search precision for new/full moon detection.
 
-### Primary: astronomy-engine Library
+### Intended primary: astronomy-engine Library
 - **Type**: JavaScript analytical planetary theory library
 - **Method**: Implements VSOP87 (Sun) and ELP2000 (Moon) as mathematical series
 - **Accuracy**: Within ±1 arcminute (the library's stated figure)
@@ -102,7 +102,7 @@ A 0.1° ayanamsa difference translates to ~11 minutes of nakshatra timing differ
 
 ### Sun Longitude
 
-**Primary Method** (astronomy-engine):
+**Intended primary method** (astronomy-engine, not in use today):
 ```javascript
 const ecliptic = Astronomy.Ecliptic(Astronomy.SunPosition(date));
 const tropicalLong = ecliptic.elon;  // Tropical longitude
@@ -123,7 +123,7 @@ const lambda = L + 1.915 × sin(g) + 0.020 × sin(2g);
 
 ### Moon Longitude
 
-**Primary Method** (astronomy-engine):
+**Intended primary method** (astronomy-engine, not in use today):
 ```javascript
 const geoMoon = Astronomy.GeoMoon(date);
 const ecliptic = Astronomy.Ecliptic(geoMoon);
