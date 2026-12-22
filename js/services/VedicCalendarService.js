@@ -211,8 +211,8 @@ export class VedicCalendarService {
 
     getSunLongitude(date) {
         try {
-            const ecliptic = Astronomy.Ecliptic(Astronomy.SunPosition(date));
-            const tropicalLong = ecliptic.elon;
+            // SunPosition already returns ecliptic coordinates of date
+            const tropicalLong = Astronomy.SunPosition(date).elon;
             const ayanamsa = this.getAyanamsa(date);
             const sidereal = (tropicalLong - ayanamsa + 360) % 360;
 

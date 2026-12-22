@@ -62,8 +62,7 @@ export function DebugView(debugData, location) {
 
         <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
             <h3 class="font-semibold text-blue-800 mb-2">ℹ Calculation Status</h3>
-            <p class="text-sm text-blue-700 mb-2">Using <strong>astronomy-engine</strong> library for planetary positions.</p>
-            <p class="text-xs text-blue-600">Source: ${debugData.calculationSource?.sun || 'astronomy-engine'}</p>
+            <p class="text-xs text-blue-600">Sun source: ${debugData.calculationSource?.sun || 'unknown'}, Moon source: ${debugData.calculationSource?.moon || 'unknown'}</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
