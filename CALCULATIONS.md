@@ -24,6 +24,8 @@ Panchanga Explorer calculates Vedic calendar elements using:
 - **Fallback**: Simplified orbital mechanics formulas when astronomy-engine is unavailable
 - **Ayanamsa**: Lahiri (Chitrapaksha) system
 
+> **Status on `main`: the pages use the fallback formulas, not astronomy-engine** ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)). Measured against the library run directly, over 365 days from 2026-01-01, the fallback is off by up to 28.3 arcminutes for the Moon (mean 5.8) and 0.5 arcminute for the Sun, so tithi times can be about 55 minutes off. Library figures and "primary method" sections below describe the intended design.
+
 The app performs all astronomical calculations in the browser — no server-side computation, external API calls, or ephemeris data files required.
 
 ---
@@ -39,10 +41,10 @@ This app does **not** use a numerical ephemeris (pre-computed position tables li
 | **Method** | Analytical theory (VSOP87/ELP2000) | Numerical ephemeris (Swiss Ephemeris) |
 | **How it works** | Mathematical series evaluated at query time | Pre-computed tables interpolated at query time |
 | **Data files** | None — formulas embedded in JS code | Requires external `.se1` data files |
-| **Precision** | Within 1 arcminute | Higher (sub-arcsecond) |
+| **Precision** | Pages today (fallback): Moon up to 28.3′ off, Sun up to 0.5′ ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)). Library: within 1′ | Higher (sub-arcsecond) |
 | **Tradeoff** | Compact, fast, fully self-contained | Larger data footprint, marginally more precise |
 
-For panchanga purposes, the difference is small: 1 arcminute of Moon position is about 2 minutes of tithi or nakshatra timing. The other accuracy concerns are our ayanamsa model and binary search precision for new/full moon detection.
+With the library, the difference would be small: 1 arcminute of Moon position is about 2 minutes of tithi or nakshatra timing. The pages use the fallback today, so tithi times can be about 55 minutes off ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)). The other accuracy concerns are our ayanamsa model and binary search precision for new/full moon detection.
 
 ### Primary: astronomy-engine Library
 - **Type**: JavaScript analytical planetary theory library
@@ -53,10 +55,10 @@ For panchanga purposes, the difference is small: 1 arcminute of Moon position is
 - **Source**: https://github.com/cosinekitty/astronomy
 
 ### Fallback: Simplified Formulas
-Used only when astronomy-engine fails (rare edge cases):
+Used when astronomy-engine is unavailable or fails, which on `main` today is always ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)):
 - Sun: Low-precision orbital elements from J2000.0 epoch
 - Moon: Simplified mean longitude with 5 major perturbation terms
-- Accuracy: ~1° for Sun, ~2-3° for Moon
+- Difference from the library (365 days from 2026-01-01): Sun up to 0.5 arcminute, Moon up to 28.3 arcminutes (mean 5.8)
 - These are textbook approximations, not ephemeris data
 
 ---
@@ -92,7 +94,7 @@ Different panchanga sources use slightly different ayanamsa values:
 - Raman: 22.4° at J2000
 - True Chitrapaksha: May differ by ~0.01° due to nutation
 
-A 0.1° ayanamsa difference translates to ~3 minutes of nakshatra timing difference.
+A 0.1° ayanamsa difference translates to ~11 minutes of nakshatra timing difference.
 
 ---
 
@@ -336,8 +338,8 @@ const illumination = (1 - cos(elongation × π/180)) / 2;
 
 | Calculation | Primary Source | Precision | Confidence |
 |-------------|----------------|-----------|------------|
-| Sun Position | astronomy-engine | ±1 arcminute | HIGH |
-| Moon Position | astronomy-engine | ±1 arcminute | HIGH |
+| Sun Position | fallback formulas today ([#20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)) | up to 0.5 arcminute off the library | MEDIUM |
+| Moon Position | fallback formulas today ([#20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)) | up to 28.3 arcminutes off the library (mean 5.8) | LOW |
 | Ayanamsa | Linear from Lahiri | ±0.01° | MEDIUM |
 | Tithi Number | Derived | Exact within boundary | HIGH |
 | Tithi Boundary | Binary search | ±30 seconds (search only) | HIGH |

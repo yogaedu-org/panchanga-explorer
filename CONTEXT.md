@@ -70,7 +70,6 @@ Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered
 - Masa determination logic
 - Calculation source indicator
 - Copy-to-clipboard for sharing with developers
-- Comparison instructions for verification
 
 ### 4. Location Management
 - Default: Honolulu, Hawaii (21.3099°N, 157.8581°W)
@@ -140,6 +139,7 @@ Styling comes from Tailwind utility classes in the HTML shells; there is no sepa
 **Required Library: astronomy-engine**
 - CDN: `https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.min.js`
 - Why: Accurate planetary positions (to within 1 arcminute, per the library) from analytical models; no ephemeris files
+- Status on `main`: the pages do not use it yet. They use the fallback formulas (Moon up to 28.3 arcminutes off, tithi times about 55 minutes): [issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)
 - License: MIT (free for commercial use)
 
 **Alternative: astronomy-bundle** (if astronomy-engine has issues)
@@ -243,7 +243,7 @@ navigator.geolocation.getCurrentPosition(position => {
 ### State Management
 - Pure functions in services (no side effects)
 - State in main.js, passed down to components
-- No timer: the view recalculates on "Calculate", or on input changes when "RT Update" is ticked
+- No timer: the view recalculates on "Calculate", or on date and time changes when "RT Update" is ticked. Location edits do not trigger a recalculation
 
 ### Error Handling
 - Graceful degradation if astronomy library fails
@@ -327,7 +327,7 @@ MIT License (permissive, allows commercial use)
 
 ### Data Attribution
 Astronomical calculations based on:
-- Analytical models in astronomy-engine (see [CALCULATIONS.md](CALCULATIONS.md#data-sources))
+- Today: simplified fallback formulas; analytical models in astronomy-engine are intended but not yet used ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20); see [CALCULATIONS.md](CALCULATIONS.md#data-sources))
 - Lahiri Ayanamsa (standard in Vedic astrology)
 
 ## Contact & Contribution
