@@ -24,7 +24,7 @@ Panchanga Explorer calculates Vedic calendar elements using:
 - **Fallback**: Simplified orbital mechanics formulas when astronomy-engine is unavailable
 - **Ayanamsa**: Lahiri (Chitrapaksha) system
 
-The app performs real-time astronomical calculations in the browser — no server-side computation, external API calls, or ephemeris data files required.
+The app performs all astronomical calculations in the browser — no server-side computation, external API calls, or ephemeris data files required.
 
 ---
 
@@ -39,15 +39,15 @@ This app does **not** use a numerical ephemeris (pre-computed position tables li
 | **Method** | Analytical theory (VSOP87/ELP2000) | Numerical ephemeris (Swiss Ephemeris) |
 | **How it works** | Mathematical series evaluated at query time | Pre-computed tables interpolated at query time |
 | **Data files** | None — formulas embedded in JS code | Requires external `.se1` data files |
-| **Precision** | Sub-arcsecond for Sun/Moon | Sub-arcsecond (slightly higher) |
+| **Precision** | Within 1 arcminute | Higher (sub-arcsecond) |
 | **Tradeoff** | Compact, fast, fully self-contained | Larger data footprint, marginally more precise |
 
-For panchanga purposes, the precision difference between the two approaches is negligible — both achieve sub-arcsecond accuracy for Sun and Moon. The bigger accuracy concerns are our ayanamsa model and binary search precision for new/full moon detection.
+For panchanga purposes, the difference is small: 1 arcminute of Moon position is about 2 minutes of tithi or nakshatra timing. The other accuracy concerns are our ayanamsa model and binary search precision for new/full moon detection.
 
 ### Primary: astronomy-engine Library
 - **Type**: JavaScript analytical planetary theory library
 - **Method**: Implements VSOP87 (Sun) and ELP2000 (Moon) as mathematical series
-- **Accuracy**: Sub-arcsecond precision for Sun/Moon positions
+- **Accuracy**: Within ±1 arcminute (the library's stated figure)
 - **Range**: Valid for dates between years -5000 to +10000
 - **Data**: No external files — all coefficients are embedded in the JS source
 - **Source**: https://github.com/cosinekitty/astronomy
@@ -246,8 +246,8 @@ const masaName = getMasaFromNakshatra(nakshatraAtFullMoon.number);
 | 1 Aśvinī, 2 Bharaṇī | Āśvina |
 | 3 Kṛttikā, 4 Rohiṇī | Kārtika |
 | 5 Mṛgaśīrṣa, 6 Ārdrā, 7 Punarvasu | Mārgaśīrṣa |
-| 8 Puṣya, 9 Āśleṣā | Pauṣa |
-| 10 Maghā | Māgha |
+| 8 Puṣya | Pauṣa |
+| 9 Āśleṣā, 10 Maghā | Māgha |
 | 11 Pūrva Phālgunī, 12 Uttara Phālgunī, 27 Revatī | Phālguna |
 | 13 Hasta, 14 Chitrā | Chaitra |
 | 15 Svātī, 16 Viśākhā | Vaiśākha |
@@ -308,7 +308,7 @@ return 0;  // Night
 **Limitations**:
 - Uses local system time, not actual sunrise/sunset
 - Does not account for latitude/longitude
-- Fixed 6am/6pm transitions regardless of season
+- Fixed dawn (6-7am) and dusk (5-6pm) regardless of season
 - TODO: Implement actual astronomical sunrise/sunset
 
 ### Lunar Band
@@ -336,13 +336,13 @@ const illumination = (1 - cos(elongation × π/180)) / 2;
 
 | Calculation | Primary Source | Precision | Confidence |
 |-------------|----------------|-----------|------------|
-| Sun Position | astronomy-engine | < 1 arcsecond | HIGH |
-| Moon Position | astronomy-engine | < 1 arcsecond | HIGH |
+| Sun Position | astronomy-engine | ±1 arcminute | HIGH |
+| Moon Position | astronomy-engine | ±1 arcminute | HIGH |
 | Ayanamsa | Linear from Lahiri | ±0.01° | MEDIUM |
 | Tithi Number | Derived | Exact within boundary | HIGH |
-| Tithi Boundary | Binary search | ±30 seconds | HIGH |
+| Tithi Boundary | Binary search | ±30 seconds (search only) | HIGH |
 | Nakshatra Number | Derived | Exact within boundary | HIGH |
-| Nakshatra Boundary | Binary search | ±30 seconds | HIGH |
+| Nakshatra Boundary | Binary search | ±30 seconds (search only) | HIGH |
 | New/Full Moon | Binary search | ±30 minutes | MEDIUM |
 | Masa Name | Derived from above | See limitations | MEDIUM |
 | Solar Band | Hour estimate | Not astronomical | LOW |
@@ -366,7 +366,7 @@ const illumination = (1 - cos(elongation × π/180)) / 2;
 - **Status**: Under investigation
 
 ### Solar Band Accuracy
-- Currently uses fixed 6am/6pm, not actual sunrise/sunset
+- Currently uses fixed dawn (6-7am) and dusk (5-6pm), not actual sunrise/sunset
 - Seasonal variation not accounted for
 - Latitude/longitude not considered
 
