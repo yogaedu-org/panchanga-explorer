@@ -1,12 +1,9 @@
 # PENDING-TASK
 
-Status: **no active task** — last unit committed and clean (wave 2026-10-12).
+Status: **docs reconcile (unit 1415-T2) on branch `night/1415-T2`** — edits to README.md, CONTEXT.md, CALCULATIONS.md; PR against `main`.
 
 ## Start here / resume line
-Three local, unpushed, unmerged branches, all off `main` (merge order: any; PM files may conflict add/add — keep both):
-- `swarm/20260907-2` — #2 debug-view local time fix
-- `swarm/20260907-12` — #12 maxIterations scaling fix (+ test_timeline_max_iterations.py)
-- `swarm/20261012-wave` — #13 Timeline docs (206f084), docs refresh (cc87b2e), tests/check_doc_links.py
-
-After merging, #2, #12 and #13 are closable (see wave report). Next candidate unit: #10 (adaptive solar gradient sampling in TimelineView.js).
+Review and merge the PR from `night/1415-T2`. The earlier #2, #12 and #13 work (36c47cb, cd88c59, 206f084) is already on `main`; those issues are still open.
+Next candidate unit: #10 (adaptive solar gradient sampling in TimelineView.js).
+Known bug, not filed: Timeline View zoom controls have no handlers on `index.html` (they are only in `js/main-split.js`).
 Re-run the doc link check any time: `python tests/check_doc_links.py` (expect 0 broken).
