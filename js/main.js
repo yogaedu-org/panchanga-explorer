@@ -15,7 +15,10 @@ const appState = {
         lat: 21.3099,
         lon: -157.8581,
         tz: 'Pacific/Honolulu'
-    }
+    },
+    // Timeline zoom settings
+    timelineZoom: 1.00,  // Number of days to show
+    timelineUnit: 'day'  // 'year' | 'month' | 'day' | 'hour' | 'min'
 };
 
 const service = new VedicCalendarService();
@@ -96,6 +99,52 @@ window.calculate = () => {
 window.toggleRTUpdate = () => {
     const checkbox = document.getElementById('rtUpdateCheckbox');
     appState.rtUpdate = checkbox ? checkbox.checked : false;
+};
+
+// Timeline zoom controls
+window.adjustTimelineZoom = (direction) => {
+    // Zoom value is always in days
+    let baseIncrement;
+
+    const unitToDays = {
+        'year': 365,
+        'month': 30,
+        'day': 1,
+        'hour': 1/24,
+        'min': 1/1440
+    };
+
+    const unitSize = unitToDays[appState.timelineUnit];
+
+    // When INCREMENTING (+): always use full unit size
+    // When DECREMENTING (-): if zoom < unit size, use half to avoid going too small
+    if (direction === 'in' && appState.timelineUnit !== 'min' && appState.timelineZoom < unitSize) {
+        // Decrementing and zoom is less than unit size: use half
+        baseIncrement = appState.timelineZoom / 2;
+    } else {
+        // Incrementing OR zoom >= unit size: use full unit size
+        baseIncrement = unitSize;
+    }
+
+    const increment = direction === 'in' ? -baseIncrement : baseIncrement;
+    const newZoom = Math.max(0.001, appState.timelineZoom + increment);
+    appState.timelineZoom = Math.round(newZoom * 1000) / 1000;  // Round to 3 decimals
+    render();
+};
+
+window.setTimelineZoom = (value) => {
+    const num = parseFloat(value);
+    if (!isNaN(num) && num > 0) {
+        appState.timelineZoom = Math.round(num * 1000) / 1000;  // Round to 3 decimals
+        render();
+    }
+};
+
+window.setTimelineUnit = (unit) => {
+    // Just change the unit, don't change the zoom value
+    // Zoom value always represents days
+    appState.timelineUnit = unit;
+    render();
 };
 
 // Set to current time
