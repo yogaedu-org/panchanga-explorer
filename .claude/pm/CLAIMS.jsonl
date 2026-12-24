@@ -5,3 +5,9 @@
 {"ts": "2026-09-07T02:54:36Z", "agent": "swarm 20260907T083814-w3-panchanga-explorer", "issue": 10, "status": "claimed", "note": "scope adaptive solar gradient sampling"}
 {"ts": "2026-09-07T01:42:39Z", "agent": "swarm 20260907T064155-panchanga-explorer", "issue": 2, "status": "claimed", "note": "fix debug view UTC vs local time bug"}
 {"ts": "2026-09-07T01:42:39Z", "agent": "swarm 20260907T064155-panchanga-explorer", "issue": 2, "status": "done", "commit": "36c47cb", "branch": "swarm/20260907-2"}
+{"ts": "2026-12-22T16:29:42Z", "agent": "swarm 20261222T221206-panchanga-explorer", "issue": null, "run": "internal run", "status": "claimed", "note": "reconcile README, CONTEXT, CALCULATIONS with the code"}
+{"ts": "2026-12-22T16:30:41Z", "agent": "swarm 20261222T221206-panchanga-explorer", "issue": null, "run": "internal run", "status": "done", "commit": "c4b3d74", "branch": "night/1415-T2", "note": "docs reconciled with the code"}
+{"ts": "2026-12-22T16:54:55Z", "agent": "swarm 20261222T222822-panchanga-explorer", "issue": 20, "status": "claimed", "note": "correct accuracy lines in docs"}
+{"ts": "2026-12-22T16:55:11Z", "agent": "swarm 20261222T222822-panchanga-explorer", "issue": 20, "status": "done", "commit": "de25a1e", "branch": "night/1415-T2"}
+{"ts": "2026-12-24T15:40:27Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 16, "status": "claimed", "note": "join main into PR 19, test, merge"}
+{"ts": "2026-12-24T15:40:30Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 16, "status": "done", "commit": "363786d", "branch": "night/1415-T2"}

@@ -3,7 +3,7 @@
 
 ## Project Overview
 
-**Panchanga Explorer** is an educational web application that helps users understand the difference between three calendar systems: Solar Days, Lunar Days, and Tithis (Vedic lunar phase units). The app provides real-time panchanga (Vedic almanac) calculations with interactive visualizations.
+**Panchanga Explorer** is an educational web application that helps users understand the difference between three calendar systems: Solar Days, Lunar Days, and Tithis (Vedic lunar phase units). The app provides panchanga (Vedic almanac) calculations with interactive visualizations.
 
 ### Primary Goal
 Enable beginners to grasp fundamental astronomical concepts underlying Vedic timekeeping while providing accurate calculations for spiritual practitioners planning sadhana across timezones.
@@ -15,20 +15,20 @@ Enable beginners to grasp fundamental astronomical concepts underlying Vedic tim
 
 ## Core Features
 
-### 1. Educational Overview (Landing Page)
+### 1. Educational Overview ("Learn More" tab; the app opens on the Calculator)
 - Clear explanation of Solar Days (Gregorian calendar system)
 - Lunar Days (moon phase cycles)
 - Tithi system (12° sun-moon angular separation units)
 - Why these matter: festivals, sadhana timing, astronomical precision
-- Skip option to jump directly to main app
+- Button to return to the calculator
 
-### 2. Live Panchanga Display
-Real-time display of five key Vedic time elements:
+### 2. Panchanga Display
+Shows these values for the selected date and time:
 - **Tithi** - Current lunar day (1-30) with paksha (Shukla/Krishna)
 - **Nakshatra** - Lunar mansion (1-27)
 - **Masa** - Lunar month
 - **Progress bars** - Visual completion percentage for tithi and nakshatra
-- **Location awareness** - Calculations adjust for user's coordinates
+- **Location** - Name, coordinates and timezone are entered and shown; `VedicCalendarService` takes only the date and time, so coordinates do not change the results. The date/time inputs are read in the browser's local time zone
 
 ### 3. Interactive Visualizations (User-Toggleable)
 
@@ -45,12 +45,9 @@ Geometric visualization showing:
 - Moon position on orbit circle
 
 #### Timeline View
-Temporal comparison showing:
-- Solar day progress (midnight to midnight)
-- Current tithi progress (start to end)
-- Explanation of why tithis "float" across solar days
+Temporal comparison of solar, lunar, tithi and nakshatra bands, showing how their boundaries fall at different times.
 
-Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered on the calculation time:
+Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered on the calculation time. Its zoom and unit controls work only on `index-split.html` (their handlers are in `js/main-split.js`; `js/main.js` has none):
 - **Zoom**: visible range is a zoom value (stored in days) with a unit selector (Year, Month, Day, Hour, Min); `−`/`+` buttons and a numeric input; default 1 day; the visible start/end is shown in the header
 - **Time labels**: row above the bands, tick spacing follows the unit (months, days, hours, minutes, seconds); label thinning drops overlapping labels at wide zooms
 - **Solar gradient**: day/night colour gradient (indigo night, yellow day, dawn 6-7am, dusk 5-6pm); fixed-hour estimate, not real sunrise/sunset
@@ -62,6 +59,7 @@ Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered
 - No hover tooltips; block boundaries are read from the band positions
 
 #### Debug View
+("Debug Data" tab on `index-split.html`, "Debug Data" button on `index.html`.)
 **Critical for development and verification:**
 - Complete calculation breakdown
 - Timestamp and ayanamsa used
@@ -72,7 +70,6 @@ Implemented as a multi-band timeline (`js/components/TimelineView.js`), centered
 - Masa determination logic
 - Calculation source indicator
 - Copy-to-clipboard for sharing with developers
-- Comparison instructions for verification
 
 ### 4. Location Management
 - Default: Honolulu, Hawaii (21.3099°N, 157.8581°W)
@@ -108,7 +105,7 @@ panchanga-explorer/
 │   │   ├── MainAppSplit.js            # Split-view application container
 │   │   ├── ComparisonView.js          # Side-by-side calendar comparison
 │   │   ├── OrbitalView.js             # Geometric sun-moon visualization
-│   │   ├── TimelineView.js            # Temporal progress bars
+│   │   ├── TimelineView.js            # Multi-band timeline
 │   │   └── DebugView.js               # Developer debug data
 │   ├── utils/
 │   │   └── Profiler.js                # Performance profiling spans
@@ -141,7 +138,8 @@ Styling comes from Tailwind utility classes in the HTML shells; there is no sepa
 
 **Required Library: astronomy-engine**
 - CDN: `https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.min.js`
-- Why: Accurate planetary positions using JPL ephemeris data
+- Why: Accurate planetary positions (to within 1 arcminute, per the library) from analytical models; no ephemeris files
+- Status on `main`: the pages do not use it yet. They use the fallback formulas (Moon up to 28.3 arcminutes off, tithi times about 55 minutes): [issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20)
 - License: MIT (free for commercial use)
 
 **Alternative: astronomy-bundle** (if astronomy-engine has issues)
@@ -201,16 +199,12 @@ Aśvinī, Bharaṇī, Kṛttikā, Rohiṇī, Mṛgaśīrṣa, Ārdrā, Punarvasu
 **System**: Amanta (new moon to new moon)
 
 ```
-sun_rashi = floor(sun_sidereal / 30)
-masa_names = [
-  "Chaitra", "Vaiśākha", "Jyeṣṭha", "Āṣāḍha", 
-  "Śrāvaṇa", "Bhādrapada", "Āśvina", "Kārtika", 
-  "Mārgaśīrṣa", "Pauṣa", "Māgha", "Phālguna"
-]
-masa = masa_names[sun_rashi]
+previous_new_moon, next_new_moon = new moons around the date
+full_moon = full moon between them
+masa = month named for the Moon's nakshatra at full_moon
 ```
 
-**Note**: Masa changes at new moon, not at rashi boundary. Requires detecting new moon events for precise masa transitions.
+The nakshatra-to-masa table is in [CALCULATIONS.md](CALCULATIONS.md#masa-lunar-month). The Sun's rashi is used only as a fallback if this calculation raises an error.
 
 ## Location Data Requirements
 
@@ -249,7 +243,7 @@ navigator.geolocation.getCurrentPosition(position => {
 ### State Management
 - Pure functions in services (no side effects)
 - State in main.js, passed down to components
-- Update frequency: 1Hz (every second) for real-time feel
+- No timer: the view recalculates on "Calculate", or on date and time changes when "RT Update" is ticked. Location edits do not trigger a recalculation
 
 ### Error Handling
 - Graceful degradation if astronomy library fails
@@ -265,7 +259,7 @@ navigator.geolocation.getCurrentPosition(position => {
 
 ### Manual Verification Process
 1. Run app at known date/time
-2. Click "Debug View"
+2. Click "Debug Data"
 3. Copy debug data to clipboard
 4. Compare with trusted source:
    - **DrikPanchang.com** (most reliable)
@@ -293,26 +287,26 @@ navigator.geolocation.getCurrentPosition(position => {
 ## Known Issues & Limitations
 
 ### Current Challenges
-1. **Masa calculation** - Current implementation uses sun's rashi, should detect new moon events
-2. **Tithi progress** - May be off by 1-2% due to moon position accuracy
+1. **Masa calculation** - Differs from reference apps in some cases (see [CALCULATIONS.md](CALCULATIONS.md#known-issues))
+2. **Tithi progress** - May differ slightly from reference sources
 3. **No leap months** - Doesn't handle Adhika Masa (intercalary month)
 
 ### Future Improvements
-1. **Date picker** - Select any date, not just "now"
-2. **Tithi timeline** - Show when tithi starts/ends across 24 hours
-3. **Festival calendar** - Show upcoming important tithis
-4. **Multi-location** - Compare panchanga for multiple cities
-5. **Time conversion** - "When does Ekādaśī start in Tokyo if I'm in New York?"
-6. **Panchaka support** - Add vara (weekday) and yoga
-7. **Export/Share** - Generate shareable links or iCal events
-8. **Offline mode** - Cache calculations for use without internet
+1. **Tithi times** - Show start/end times as text (Timeline View already draws the tithi blocks)
+2. **Festival calendar** - Show upcoming important tithis
+3. **Multi-location** - Compare panchanga for multiple cities
+4. **Time conversion** - "When does Ekādaśī start in Tokyo if I'm in New York?"
+5. **Panchaka support** - Add vara (weekday) and yoga
+6. **Export/Share** - Generate shareable links or iCal events
+7. **Offline mode** - Cache calculations for use without internet
 
 ## Deployment
 
 ### GitHub Pages (Recommended)
+GitHub Pages is **not enabled** for this repository at present, so there is no hosted copy. To host it:
 1. Push code to GitHub
 2. Enable GitHub Pages in repo settings
-3. URL: `https://USERNAME.github.io/panchanga-explorer`
+3. The URL would be `https://yogaedu-org.github.io/panchanga-explorer`
 
 ### Requirements
 - Must serve via HTTP/HTTPS (not file://)
@@ -333,7 +327,7 @@ MIT License (permissive, allows commercial use)
 
 ### Data Attribution
 Astronomical calculations based on:
-- JPL Ephemeris (via astronomy-engine)
+- Today: simplified fallback formulas; analytical models in astronomy-engine are intended but not yet used ([issue #20](https://github.com/yogaedu-org/panchanga-explorer/issues/20); see [CALCULATIONS.md](CALCULATIONS.md#data-sources))
 - Lahiri Ayanamsa (standard in Vedic astrology)
 
 ## Contact & Contribution
@@ -356,13 +350,13 @@ Include debug output (from Debug View) when reporting calculation errors.
 ## Quick Start for Developers
 
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/panchanga-explorer.git
+git clone https://github.com/yogaedu-org/panchanga-explorer.git
 cd panchanga-explorer
 
 # Serve locally (pick one):
 python -m http.server 8000
 # OR
-npx serve
+npx serve -l 8000
 
 # Open browser
 open http://localhost:8000
@@ -371,7 +365,7 @@ No build step, no npm install, just serve and code!
 
 ---
 
-**Last Updated**: October 2026  
+**Last Updated**: December 2026  
 **Version**: 1.0.0-alpha
 
 This CONTEXT.md file is designed to:
