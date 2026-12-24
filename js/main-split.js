@@ -2,6 +2,7 @@ import { VedicCalendarService } from './services/VedicCalendarService.js';
 import { EducationalOverview } from './components/EducationalOverview.js';
 import { MainApp } from './components/MainAppSplit.js';
 import { DebugView } from './components/DebugView.js';
+import { ApproxNotice } from './components/ApproxNotice.js';
 
 // Initialize application state
 const appState = {
@@ -57,6 +58,8 @@ function render() {
                     </div>
                 </div>
             </div>
+
+            ${ApproxNotice(service, appState.currentTime)}
 
             <!-- Tab Content -->
             <div id="tabContent"></div>

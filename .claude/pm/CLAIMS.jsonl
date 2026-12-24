@@ -11,3 +11,7 @@
 {"ts": "2026-12-22T16:55:11Z", "agent": "swarm 20261222T222822-panchanga-explorer", "issue": 20, "status": "done", "commit": "de25a1e", "branch": "night/1415-T2"}
 {"ts": "2026-12-24T15:40:27Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 16, "status": "claimed", "note": "join main into PR 19, test, merge"}
 {"ts": "2026-12-24T15:40:30Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 16, "status": "done", "commit": "363786d", "branch": "night/1415-T2"}
+{"ts": "2026-12-22T16:46:03Z", "agent": "swarm 20261222T222822-panchanga-explorer", "issue": 20, "status": "claimed", "note": "load astronomy library, fix Sun call, zoom buttons"}
+{"ts": "2026-12-22T16:55:36Z", "agent": "swarm 20261222T222822-panchanga-explorer", "issue": 20, "status": "done", "commit": "1ccf5d4", "branch": "night/1415-T2c"}
+{"ts": "2026-12-24T15:48:49Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 20, "status": "claimed", "note": "join main into PR 22, test, merge"}
+{"ts": "2026-12-24T15:49:12Z", "agent": "swarm 20261224T210334-panchanga-explorer", "issue": 20, "status": "done", "commit": "17580dc", "branch": "night/1415-T2c"}
